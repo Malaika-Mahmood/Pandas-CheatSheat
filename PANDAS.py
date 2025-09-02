@@ -1,0 +1,70 @@
+import pandas as pd
+
+print("this is the sample dataset:")
+df = pd.read_csv(r"C:\Users\Toshiba\Downloads\sales_data_sample.csv",encoding="latin-1")
+print(df)
+print("the head functions shows the first 5 lines of datset if you dont specify the number")
+print(df.head())
+print("the tail function shows the last 5 lines of datset of you dont specify the number of rows to return")
+print(df.tail())
+print("the info functions shows all the necessary information of dataset like the datatypes , the name of colounms , the memory it occupies")
+print(df.info())
+print("the Describe Function shows the descriptive statistics of datset like mean , standard deviation , min , max")
+print(df.describe())
+print("the colounm attribute in pandas tell us about the name of colounm , it helps us to identify that how much colounms are there in our dataset")
+print(df.columns)
+print("the shape attribute tells the size of dataset")
+print(df.shape)
+print("to select the particular colounm from dataset , we use square bracket")
+selected_colounms=df["COUNTRY"]
+print(selected_colounms)s
+print("to select multiple colounms")
+selected_col=df[['COUNTRY','SALES']]
+print(selected_col)
+print("To filterred rows with condition")
+filtered_rows=df[df["CITY"]=="Paris"]
+print(filtered_rows)
+print("To add data into dataset , WE USE INSERT() method")
+#df.insert(loc,"col name",some data)
+df.insert(0, "Emp Id", list(range(1, len(df)+1))) 
+print(df)
+print("to update values in dataset , we use .loc() function")
+#df.loc(row-index,["Col Name"])=new-value
+df.loc[2,"MONTH_ID"]=3
+print(df)
+print("to remove the data in dataset , we use drop() function")
+#df.drop(colunms="col name", inplace=true)
+df.drop(columns="STATE",inplace=True)
+print(df)
+print("to check the null values , we use isnull()")
+print(df.isnull())
+print("when we use isnull function , it returns false or true , false means the value is not null and the true means the value is null")
+print("to handle the missing data , we use 2 methods dropna() or fillna()")
+#df.dropna(axis=0,inplace true)axis 0 is for rows and axis 1 is for colouunms
+df.dropna(inplace=True)
+print("to fill the missing values with default values , we use fillna()")
+#df.fillna(0,inplace=True)0 is a default value
+print("if we want to fill missing vales , we put their a mean , median or mode also")
+#df["Col Name"].fillna(df['Age'].mean(),inplace=True)
+print("we also use interpolation techniquue , it fills missing values with estimated values")
+#df['col name']=df['col name'].interpolate(method="linear")
+print("to sorting the data in dataset , we use sort-values() function")
+#df.sort-values(by="col name" ,ascending= true/false , inplace =true)
+df.sort_values(by="CITY",ascending=True,inplace=True)
+print(df)
+print("to finf the maximum value in data set , we use .max()")
+max=df["SALES"].max()
+print(max)
+print("in pandas , we group ddata by groupby() function")
+#df.groupby("col name")["col2 name"].sum,it gives the grouping
+df.groupby("MONTH_ID")["SALES"].sum()
+print(df)
+print("to merge the rows in dataset whose key value is same , we use merge() funtion")
+#pd.merge(df1,df2,on='col name',how="type of join") , inner join , outer join , right , left join
+print("the relationship batween the dataset is detemined by corr() method , 0.6 and above is good correlation")
+print(df.corr(numeric_only=True))
+#correlation is only work for numeric values
+print("To determine the duplicate values , we use duplicated() function")
+print(df.duplicated())
+print("to handles the dupliacte values , we use drop_duplicates() function")
+print(df.drop_duplicates())
